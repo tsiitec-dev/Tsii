@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos, Notícias e Blog | TSII - Soluções em Tecnologia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tsii-blue': '#1a73e8', // Azul Primário (Sério)
+                        'tsii-dark': '#1e293b', // Cor de Fundo do Hero/Destaque
+                        'tsii-green': '#28a745', 
+                    },
+                    boxShadow: {
+                        'custom': '0 10px 30px rgba(0, 0, 0, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* Estilos adicionais para o modal */
+        .modal {
+            background-color: rgba(0, 0, 0, 0.9); /* Fundo semi-transparente */
+            z-index: 1000; /* Garante que fique acima de todo o conteúdo */
+            display: none;
+        }
+        .modal-carousel-item {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .modal-carousel-item.active {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center">
+                <img src="logcv.png" alt="Logo TSII Soluções em Tecnologia" class="h-10 w-auto"> 
+            </a>
+            
+            <div class="hidden lg:flex space-x-4 items-center text-lg font-medium">
+                <a href="index.html" class="nav-link-effect">Início</a>
+                <a href="serviços.html" class="nav-link-effect">Serviços</a>
+                <a href="portifolio.html" class="nav-link-effect">Portfólio</a>
+                <a href="eventos.html" class="nav-link-effect font-semibold text-tsii-blue">Eventos</a>
+                <a href="index.html#contato" class="px-5 py-2 rounded-full shadow-md nav-link-effect bg-tsii-blue text-white transition duration-200 hover:bg-blue-800">Contato</a>
+            </div>
+
+            <button id="menu-toggle-eventos" class="lg:hidden text-2xl text-tsii-blue">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+        
+        <div id="mobile-menu-eventos" class="hidden lg:hidden bg-white shadow-lg py-2">
+            <a href="index.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Início</a>
+            <a href="serviços.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Serviços</a>
+            <a href="portifolio.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Portfólio</a>
+            <a href="eventos.html" class="block px-4 py-2 text-tsii-blue font-semibold hover:bg-gray-100">Eventos</a>
+            <a href="index.html#contato" class="block px-4 py-2 text-white bg-tsii-blue hover:bg-blue-700 text-center mt-1">Fale Conosco</a>
+        </div>
+    </header>
+
+    <main class="py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-4 text-center">Eventos e Notícias do Setor</h1>
+            <p class="text-xl text-gray-600 mb-16 text-center max-w-4xl mx-auto">
+                Registros de eventos importantes de tecnologia e inovação, com foco no desenvolvimento.
+            </p>
+
+            <div class="max-w-4xl mx-auto space-y-8">
+                
+                <div class="bg-white p-6 rounded-xl shadow-custom flex flex-col md:flex-row items-start gap-6 hover:shadow-xl transition duration-300">
+                    <div class="flex-shrink-0 text-center w-full md:w-24 border-b md:border-b-0 md:border-r border-gray-200 pb-3 md:pr-6 md:pb-0">
+                        <div class="text-4xl font-extrabold text-tsii-blue">06</div>
+                        <div class="text-sm text-gray-600">OUT, 2025</div>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-semibold text-gray-900 mb-2">Hackathon da NASA no Parque Tecnológico de Sorocaba</h2>
+                        <p class="text-gray-600 mb-3">O desafio global de inovação focou no desenvolvimento rápido de soluções tecnológicas para problemas reais. Uma experiência de alto nível com foco em desenvolvimento de sistemas e criatividade.</p>
+                        <p class="text-sm text-gray-500"><i class="fas fa-map-marker-alt mr-1"></i> Parque Tecnológico de Sorocaba</p>
+                        <button onclick="openModal('Hackathon da NASA', ['hackathon-1.jpg', 'hackathon-2.jpg', 'hackathon-3.jpg'])" class="inline-block mt-4 px-5 py-2 text-sm font-semibold text-white bg-tsii-blue rounded-full hover:bg-blue-800 transition duration-300 shadow-md transform hover:scale-[1.05]">
+                            Ver Fotos <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-custom flex flex-col md:flex-row items-start gap-6 hover:shadow-xl transition duration-300">
+                    <div class="flex-shrink-0 text-center w-full md:w-24 border-b md:border-b-0 md:border-r border-gray-200 pb-3 md:pr-6 md:pb-0">
+                        <div class="text-4xl font-extrabold text-tsii-blue">17</div>
+                        <div class="text-sm text-gray-600">SET, 2025</div>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-semibold text-gray-900 mb-2">Conecta Indústria 2025 em Sorocaba</h2>
+                        <p class="text-gray-600 mb-3">O principal evento de conexão entre tecnologia e setor industrial, realizado de 17 a 18 de setembro. Os participantes aprofundaram conhecimentos em automação, sistemas inteligentes e infraestrutura de TI industrial.</p>
+                        <p class="text-sm text-gray-500"><i class="fas fa-map-marker-alt mr-1"></i> Parque Tecnológico de Sorocaba</p>
+                         <button onclick="openModal('Conecta Indústria', ['conecta-1.jpg', 'conecta-2.jpg', 'conecta-3.jpg'])" class="inline-block mt-4 px-5 py-2 text-sm font-semibold text-white bg-tsii-blue rounded-full hover:bg-blue-800 transition duration-300 shadow-md transform hover:scale-[1.05]">
+                            Ver Fotos <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                
+            </div>
+
+            <div class="text-center mt-20">
+                <h3 class="text-3xl font-bold text-gray-900 mb-6">Não Perca Nenhuma Novidade da TSII!</h3>
+                <a href="index.html#contato" class="px-10 py-4 text-xl font-semibold text-white bg-tsii-blue rounded-full hover:bg-blue-800 transition duration-300 shadow-xl transform hover:scale-[1.05]">
+                    Assine Nossa Newsletter
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm">&copy; 2025 TSII - Soluções em Tecnologia. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <div id="photoModal" class="modal fixed inset-0 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-2xl overflow-hidden w-full max-w-2xl transform transition-all">
+            
+            <div class="p-4 bg-tsii-dark flex justify-between items-center">
+                <h3 id="modalTitle" class="text-xl font-semibold text-white">Título do Evento</h3>
+                <button onclick="closeModal()" class="text-white hover:text-gray-400 text-2xl leading-none">
+                    &times;
+                </button>
+            </div>
+            
+            <div id="modalCarousel" class="relative w-full h-96">
+                </div>
+
+            <div class="p-4 text-center bg-gray-50">
+                <button onclick="closeModal()" class="px-6 py-2 bg-gray-300 text-gray-800 rounded-full hover:bg-gray-400 transition duration-200">
+                    Fechar Galeria
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variável global para armazenar o ID do intervalo do carrossel
+        let carouselInterval;
+
+        // --- Funções do Menu Mobile ---
+        document.getElementById('menu-toggle-eventos').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu-eventos');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- Funções do Modal ---
+
+        function updateCarousel(items) {
+            let currentIndex = 0;
+            const totalItems = items.length;
+
+            // Limpa o carrossel e adiciona a primeira imagem
+            const carousel = document.getElementById('modalCarousel');
+            carousel.innerHTML = '';
+            
+            items.forEach((src, index) => {
+                const img = document.createElement('img');
+                img.src = 'assets/eventos/' + src; // Usando o caminho relativo
+                img.alt = 'Foto do Evento ' + (index + 1);
+                img.className = 'modal-carousel-item absolute inset-0 w-full h-full object-cover';
+                if (index === 0) {
+                    img.classList.add('active');
+                }
+                carousel.appendChild(img);
+            });
+
+            const carouselItems = carousel.querySelectorAll('.modal-carousel-item');
+            
+            // Função para trocar a imagem
+            function showNextImage() {
+                carouselItems[currentIndex].classList.remove('active');
+                currentIndex = (currentIndex + 1) % totalItems;
+                carouselItems[currentIndex].classList.add('active');
+            }
+
+            // Inicia a troca automática a cada 3000ms (3 segundos)
+            if (carouselInterval) clearInterval(carouselInterval);
+            carouselInterval = setInterval(showNextImage, 3000);
+        }
+
+        function openModal(title, imageSrcs) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('photoModal').style.display = 'flex';
+            
+            // Inicia o carrossel com as imagens fornecidas
+            updateCarousel(imageSrcs);
+        }
+
+        function closeModal() {
+            document.getElementById('photoModal').style.display = 'none';
+            // Para o carrossel ao fechar o modal
+            if (carouselInterval) {
+                clearInterval(carouselInterval);
+            }
+        }
+        
+        // Permite fechar o modal clicando fora dele
+        window.onclick = function(event) {
+            const modal = document.getElementById('photoModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

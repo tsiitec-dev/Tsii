@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços Oferecidos | TSII - Soluções em Tecnologia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tsii-blue': '#1a73e8', // Azul Primário (Sério)
+                        'tsii-dark': '#1e293b', // Cor de Fundo do Hero/Destaque
+                        'tsii-green': '#28a745', 
+                    },
+                    boxShadow: {
+                        'custom': '0 10px 30px rgba(0, 0, 0, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center">
+                <img src="logcv.png" alt="Logo TSII Soluções em Tecnologia" class="h-10 w-auto"> 
+            </a>
+            
+            <div class="hidden lg:flex space-x-4 items-center text-lg font-medium">
+                <a href="index.html" class="nav-link-effect">Início</a>
+                <a href="serviços.html" class="nav-link-effect font-semibold text-tsii-blue">Serviços</a>
+                <a href="portifolio.html" class="nav-link-effect">Portfólio</a>
+                <a href="eventos.html" class="nav-link-effect">Eventos</a>
+                <a href="index.html#contato" class="px-5 py-2 rounded-full shadow-md nav-link-effect bg-tsii-blue text-white transition duration-200 hover:bg-blue-800">Contato</a>
+            </div>
+
+            <button id="menu-toggle-servicos" class="lg:hidden text-2xl text-tsii-blue">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+        
+        <div id="mobile-menu-servicos" class="hidden lg:hidden bg-white shadow-lg py-2">
+            <a href="index.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Início</a>
+            <a href="serviços.html" class="block px-4 py-2 text-tsii-blue font-semibold hover:bg-gray-100">Serviços</a>
+            <a href="portifolio.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Portfólio</a>
+            <a href="eventos.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Eventos</a>
+            <a href="index.html#contato" class="block px-4 py-2 text-white bg-tsii-blue hover:bg-blue-700 text-center mt-1">Fale Conosco</a>
+        </div>
+    </header>
+
+    <main class="py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-4 text-center">Nossas Soluções de Implementação e Estrutura</h1>
+            <p class="text-xl text-gray-600 mb-16 text-center max-w-4xl mx-auto">
+                Especialistas em desenvolvimento de sistemas e infraestrutura física, garantindo a execução de ponta a ponta.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                
+                <div class="bg-white p-8 rounded-xl shadow-custom hover:shadow-xl transition duration-300 transform hover:translate-y-[-4px] border-t-4 border-tsii-blue">
+                    <i class="fas fa-code text-5xl text-tsii-blue mb-4"></i>
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-3">Desenvolvimento de Sites e Sistemas</h2>
+                    <p class="text-gray-600 mb-4">Criação, codificação e implementação de sites, e-commerces e sistemas web personalizados para empresas e negócios.</p>
+                    <ul class="list-disc list-inside text-gray-700 ml-4 space-y-1 mt-4 text-sm">
+                        <li>Criação de Plataformas e Sistemas Customizados</li>
+                        <li>Desenvolvimento de Sites Institucionais e E-commerce</li>
+                        <li>Otimização Técnica e Manutenção de Código</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-custom hover:shadow-xl transition duration-300 transform hover:translate-y-[-4px] border-t-4 border-tsii-blue">
+                    <i class="fas fa-server text-5xl text-tsii-blue mb-4"></i>
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-3">Infraestrutura e Suporte de TI</h2>
+                    <p class="text-gray-600 mb-4">Gerenciamento e suporte técnico para a infraestrutura de TI do seu negócio, mantendo o foco na estabilidade e resolução de problemas.</p>
+                    <ul class="list-disc list-inside text-gray-700 ml-4 space-y-1 mt-4 text-sm">
+                        <li>Montagem e Manutenção de Computadores e Redes</li>
+                        <li>Suporte Técnico Rápido para Funcionários</li>
+                        <li>Backup de Dados e Segurança Antivírus</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-custom hover:shadow-xl transition duration-300 transform hover:translate-y-[-4px] border-t-4 border-tsii-blue">
+                    <i class="fas fa-video text-5xl text-tsii-blue mb-4"></i>
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-3">Instalação de Sistemas de Segurança</h2>
+                    <p class="text-gray-600 mb-4">Fornecimento e instalação completa de sistemas de segurança e monitoramento inteligentes para proteção de ambientes.</p>
+                    <ul class="list-disc list-inside text-gray-700 ml-4 space-y-1 mt-4 text-sm">
+                        <li>Instalação de Câmeras de Vigilância (CFTV)</li>
+                        <li>Configuração de Alarmes e Sensores de Presença</li>
+                        <li>Instalação de Controle de Acesso e Interfonia</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-custom hover:shadow-xl transition duration-300 transform hover:translate-y-[-4px] border-t-4 border-tsii-blue">
+                    <i class="fas fa-bolt text-5xl text-tsii-blue mb-4"></i>
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-3">Serviços de Elétrica Geral</h2>
+                    <p class="text-gray-600 mb-4">Execução de projetos e serviços elétricos com foco em segurança, padronização e eficiência energética.</p>
+                    <ul class="list-disc list-inside text-gray-700 ml-4 space-y-1 mt-4 text-sm">
+                        <li>Instalação e Manutenção Elétrica (Tomadas/Iluminação)</li>
+                        <li>Montagem de Painéis e Quadro de Distribuição</li>
+                        <li>Projetos de Baixa Tensão e Laudos Técnicos</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-custom hover:shadow-xl transition duration-300 transform hover:translate-y-[-4px] border-t-4 border-tsii-blue">
+                    <i class="fas fa-headset text-5xl text-tsii-blue mb-4"></i>
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-3">Manutenção e Suporte Contínuo</h2>
+                    <p class="text-gray-600 mb-4">Planos de manutenção preventiva para todos os seus sistemas (Web, TI e Segurança), garantindo que tudo funcione sem falhas.</p>
+                    <ul class="list-disc list-inside text-gray-700 ml-4 space-y-1 mt-4 text-sm">
+                        <li>Monitoramento 24/7 de Sistemas Web e Redes</li>
+                        <li>Atualização Periódica de Equipamentos e Softwares</li>
+                        <li>Atendimento Prioritário para Falhas Críticas</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-100 p-8 rounded-xl shadow-inner flex items-center justify-center">
+                    <div class="text-center">
+                        <i class="fas fa-tools text-5xl text-gray-400 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-700 mb-2">Seu Projeto é Diferente?</h3>
+                        <p class="text-gray-500">Entre em contato e nos diga o que você precisa. Nossa expertise vai além!</p>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="text-center mt-20">
+                <h3 class="text-3xl font-bold text-gray-900 mb-6">Foco na Implementação: Inicie Seu Projeto com a TSII.</h3>
+                <a href="index.html#contato" class="px-10 py-4 text-xl font-semibold text-white bg-tsii-blue rounded-full hover:bg-blue-800 transition duration-300 shadow-xl transform hover:scale-[1.05]">
+                    Fale com um Especialista Agora
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm">&copy; 2025 TSII - Soluções em Tecnologia. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('menu-toggle-servicos').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu-servicos');
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

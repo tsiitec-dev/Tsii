@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio de Projetos | TSII - Soluções em Tecnologia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tsii-blue': '#1a73e8', // Azul Primário (Sério)
+                        'tsii-dark': '#1e293b', // Cor de Fundo do Hero/Destaque
+                        'tsii-green': '#28a745', 
+                    },
+                    boxShadow: {
+                        'custom': '0 10px 30px rgba(0, 0, 0, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* Estilos adicionais para o carrossel */
+        .carousel-item {
+            display: none; /* Esconde todos os itens por padrão */
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Garante que a imagem cubra a área sem distorcer */
+            position: absolute; /* Para sobrepor os itens */
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out; /* Transição suave */
+        }
+        .carousel-item.active {
+            display: block; /* Mostra o item ativo */
+            opacity: 1;
+        }
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Esconde partes das imagens que excedam o container */
+        }
+        .bg-icon-placeholder {
+            background-color: #e2e8f0; /* Um cinza claro para o placeholder do ícone */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b; /* Cor do ícone no placeholder */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center">
+                <img src="logcv.png" alt="Logo TSII Soluções em Tecnologia" class="h-10 w-auto"> 
+            </a>
+            
+            <div class="hidden lg:flex space-x-4 items-center text-lg font-medium">
+                <a href="index.html" class="nav-link-effect">Início</a>
+                <a href="serviços.html" class="nav-link-effect">Serviços</a>
+                <a href="portifolio.html" class="nav-link-effect font-semibold text-tsii-blue">Portfólio</a>
+                <a href="eventos.html" class="nav-link-effect">Eventos</a>
+                <a href="index.html#contato" class="px-5 py-2 rounded-full shadow-md nav-link-effect bg-tsii-blue text-white transition duration-200 hover:bg-blue-800">Contato</a>
+            </div>
+
+            <button id="menu-toggle-portifolio" class="lg:hidden text-2xl text-tsii-blue">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+        
+        <div id="mobile-menu-portifolio" class="hidden lg:hidden bg-white shadow-lg py-2">
+            <a href="index.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Início</a>
+            <a href="serviços.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Serviços</a>
+            <a href="portifolio.html" class="block px-4 py-2 text-tsii-blue font-semibold hover:bg-gray-100">Portfólio</a>
+            <a href="eventos.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Eventos</a>
+            <a href="index.html#contato" class="block px-4 py-2 text-white bg-tsii-blue hover:bg-blue-700 text-center mt-1">Fale Conosco</a>
+        </div>
+    </header>
+
+    <main class="py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-4 text-center">Nossos Projetos de Desenvolvimento</h1>
+            <p class="text-xl text-gray-600 mb-16 text-center max-w-4xl mx-auto">
+                Confira os sites e sistemas que criamos, focando em soluções funcionais e de alto valor para nossos clientes.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-10 max-w-5xl mx-auto">
+                
+                <a href="#" class="block bg-white rounded-xl shadow-custom overflow-hidden group hover:shadow-xl transition duration-300 transform hover:translate-y-[-4px]">
+                    <div class="h-64 relative carousel-container" id="carousel-proj1">
+                        <img src="projeto1-1.jpg" alt="Site Inclusão Social Imagem 1" class="carousel-item active">
+                        <img src="projeto1-2.jpg" alt="Site Inclusão Social Imagem 2" class="carousel-item">
+                        <img src="projeto1-3.jpg" alt="Site Inclusão Social Imagem 3" class="carousel-item">
+                        <div class="absolute inset-0 bg-icon-placeholder text-tsii-blue flex items-center justify-center text-6xl opacity-70">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-2">Site de Apoio à Inclusão Social</h3>
+                        <p class="text-base text-tsii-blue font-medium mb-3">Desenvolvimento Web</p>
+                        <p class="text-gray-600">Desenvolvimento de um site responsivo voltado para ajudar pessoas com necessidades especiais, suas famílias e responsáveis, oferecendo informações e suporte para inclusão social, como autismo e outras condições.</p>
+                    </div>
+                </a>
+
+                <a href="#" class="block bg-white rounded-xl shadow-custom overflow-hidden group hover:shadow-xl transition duration-300 transform hover:translate-y-[-4px]">
+                    <div class="h-64 relative carousel-container" id="carousel-proj2">
+                        <img src="projeto2-1.jpg" alt="Calculadora Solar Imagem 1" class="carousel-item active">
+                        <img src="projeto2-2.jpg" alt="Calculadora Solar Imagem 2" class="carousel-item">
+                        <img src="projeto2-3.jpg" alt="Calculadora Solar Imagem 3" class="carousel-item">
+                         <div class="absolute inset-0 bg-icon-placeholder text-tsii-blue flex items-center justify-center text-6xl opacity-70">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-2">Calculadora de Investimento em Energia Solar</h3>
+                        <p class="text-base text-tsii-blue font-medium mb-3">Aplicativo Web</p>
+                        <p class="text-gray-600">Aplicativo web para calcular o custo estimado da instalação de placas fotovoltaicas em residências e estabelecimentos comerciais, ajudando usuários a planejarem seu investimento em energia renovável.</p>
+                    </div>
+                </a>
+
+                <a href="#" class="block bg-white rounded-xl shadow-custom overflow-hidden group hover:shadow-xl transition duration-300 transform hover:translate-y-[-4px]">
+                    <div class="h-64 relative carousel-container" id="carousel-proj3">
+                        <img src="projeto3-1.jpg" alt="Site Advocacia Imagem 1" class="carousel-item active">
+                        <img src="projeto3-2.jpg" alt="Site Advocacia Imagem 2" class="carousel-item">
+                        <img src="projeto3-3.jpg" alt="Site Advocacia Imagem 3" class="carousel-item">
+                        <div class="absolute inset-0 bg-icon-placeholder text-tsii-blue flex items-center justify-center text-6xl opacity-70">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-2">Seu Escritório de Advocacia de Confiança</h3>
+                        <p class="text-base text-tsii-blue font-medium mb-3">Desenvolvimento Web</p>
+                        <p class="text-gray-600">Este site oferece serviços jurídicos especializados nas áreas civil, trabalhista e previdenciária, com foco na proteção dos seus direitos e um atendimento transparente e personalizado.</p>
+                    </div>
+                </a>
+                
+                <a href="#" class="block bg-white rounded-xl shadow-custom overflow-hidden group hover:shadow-xl transition duration-300 transform hover:translate-y-[-4px]">
+                    <div class="h-64 relative carousel-container" id="carousel-proj4">
+                        <img src="projeto4-1.jpg" alt="Gerenciador Tarefas Imagem 1" class="carousel-item active">
+                        <img src="projeto4-2.jpg" alt="Gerenciador Tarefas Imagem 2" class="carousel-item">
+                        <img src="projeto4-3.jpg" alt="Gerenciador Tarefas Imagem 3" class="carousel-item">
+                        <div class="absolute inset-0 bg-icon-placeholder text-tsii-blue flex items-center justify-center text-6xl opacity-70">
+                            <i class="fas fa-list-check"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-2">Gerenciador de Tarefas</h3>
+                        <p class="text-base text-tsii-blue font-medium mb-3">Aplicativo Web</p>
+                        <p class="text-gray-600">Um aplicativo intuitivo para organizar sua vida e conquistar seus objetivos, ajudando a manter o controle de suas atividades diárias para produtividade máxima.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="text-center mt-20">
+                <h3 class="text-3xl font-bold text-gray-900 mb-6">Pronto para Ver Seu Projeto Aqui?</h3>
+                <a href="index.html#contato" class="px-10 py-4 text-xl font-semibold text-white bg-tsii-blue rounded-full hover:bg-blue-800 transition duration-300 shadow-xl transform hover:scale-[1.05]">
+                    Solicite seu Orçamento
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm">&copy; 2025 TSII - Soluções em Tecnologia. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Script para o menu mobile
+        document.getElementById('menu-toggle-portifolio').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu-portifolio');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Script para os carrosséis de imagens
+        function startCarousel(carouselId) {
+            let currentItem = 0;
+            const carouselContainer = document.getElementById(carouselId);
+            const items = carouselContainer.querySelectorAll('.carousel-item');
+            const totalItems = items.length;
+
+            if (totalItems === 0) return; // Não faz nada se não houver itens
+
+            // Função para mostrar o próximo item
+            function showNextItem() {
+                // Esconde o item atual
+                items[currentItem].classList.remove('active');
+                
+                // Calcula o próximo item
+                currentItem = (currentItem + 1) % totalItems;
+                
+                // Mostra o próximo item
+                items[currentItem].classList.add('active');
+            }
+
+            // Inicia o carrossel, trocando a imagem a cada 3 segundos
+            setInterval(showNextItem, 3000); 
+        }
+
+        // Inicia um carrossel para cada projeto
+        document.addEventListener('DOMContentLoaded', () => {
+            startCarousel('carousel-proj1');
+            startCarousel('carousel-proj2');
+            startCarousel('carousel-proj3');
+            startCarousel('carousel-proj4');
+        });
+    </script>
+</body>
+</html>
